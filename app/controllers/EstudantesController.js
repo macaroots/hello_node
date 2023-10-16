@@ -62,7 +62,7 @@ class EstudantesController {
     }
 
     async listar(req, res) {
-        let estudantes = this.estudantesDao.listar();
+        let estudantes = await this.estudantesDao.listar();
         
         estudantes = estudantes.map((estudante) => {
             return {

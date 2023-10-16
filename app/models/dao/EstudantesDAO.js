@@ -1,10 +1,10 @@
+const Estudante = require('../Estudante');
+
 class EstudantesDAO {
-    getEstudantes() {
-        if (this.estudantes == null) {
-            this.estudantes = [];
-        }
-        return this.estudantes;
+    constructor(conexoes) {
+        this.conexoes = conexoes;
     }
+
     validar(estudante) {
         if (!estudante.nome) {
             throw new Error('Nome não pode ser em branco');
@@ -15,13 +15,21 @@ class EstudantesDAO {
         }
     }
     inserir(estudante) {
-        let estudantes = this.getEstudantes();
         this.validar(estudante);
-        estudantes.push(estudante);
-        return estudantes.length;
+        
+        
     }
-    listar() {
-        return this.getEstudantes();
+    async listar() {
+        const estudantes = [];
+        const conexao = await this.conexoes.getConnection();
+        const [linhas] = await conexao.execute(
+          'SELECT * FROM usuarios WHERE usuario = ? AND senha = ?',
+          [usuario, senha]
+        );
+        for (let linha of linhas) {
+            estudantes.push(new Estudante(...linha));
+        }
+        return estudantes;
     }
     alterar(id, estudante) {
         this.validar(estudante);
